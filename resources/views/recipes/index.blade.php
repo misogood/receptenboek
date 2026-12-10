@@ -1,0 +1,27 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Recepten
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if ($recipes->isEmpty())
+                <div class="bg-white shadow-sm sm:rounded-lg p-6 text-gray-900">
+                    Er zijn nog geen recepten.
+                </div>
+            @else
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($recipes as $recipe)
+                        <a href="{{ route('recipes.show', $recipe) }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:shadow-md">
+                            <h3 class="font-semibold text-lg text-gray-900">{{ $recipe->title }}</h3>
+                            <p class="text-sm text-gray-500 mt-1">{{ ucfirst($recipe->category->name) }} - {{ $recipe->cooking_time }} minuten</p>
+                            <p class="text-sm text-gray-500 mt-1">Door {{ $recipe->user->name }}</p>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+</x-app-layout>
