@@ -8,6 +8,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::resource('recipes', RecipeController::class)->only(['create', 'store'])->middleware('auth');
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);
 
 Route::get('/dashboard', function () {

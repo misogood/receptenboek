@@ -13,3 +13,9 @@
 - RecipeController toegevoegd met index en show
 - Overzichtspagina met alle recepten en detailpagina per recept
 - Link naar Recepten in de navigatie, die nu ook werkt voor bezoekers die niet zijn ingelogd
+
+## 14 december 2026
+- RecipeController uitgebreid met create en store
+- Formulier voor een nieuw recept met validatie op de server en foutmeldingen per veld
+- Routes voor create en store alleen voor ingelogde gebruikers (auth-middleware)
+- Knop Nieuw recept op de overzichtspagina en melding na opslaan op de detailpagina
