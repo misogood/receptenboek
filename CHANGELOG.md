@@ -19,3 +19,6 @@
 - Formulier voor een nieuw recept met validatie op de server en foutmeldingen per veld
 - Routes voor create en store alleen voor ingelogde gebruikers (auth-middleware)
 - Knop Nieuw recept op de overzichtspagina en melding na opslaan op de detailpagina
+
+## 15 december 2026
+- Startpagina verwijst nu door naar het receptenoverzicht

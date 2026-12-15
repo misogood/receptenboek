@@ -4,9 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/recipes');
 
 Route::resource('recipes', RecipeController::class)->only(['create', 'store'])->middleware('auth');
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);
