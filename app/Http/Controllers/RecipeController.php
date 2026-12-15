@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class RecipeController extends Controller
@@ -42,5 +43,40 @@ class RecipeController extends Controller
     public function show(Recipe $recipe): View
     {
         return view('recipes.show', compact('recipe'));
+    }
+
+    public function edit(Recipe $recipe): View
+    {
+        Gate::authorize('update', $recipe);
+
+        $categories = Category::orderBy('id')->get();
+
+        return view('recipes.edit', compact('recipe', 'categories'));
+    }
+
+    public function update(Request $request, Recipe $recipe): RedirectResponse
+    {
+        Gate::authorize('update', $recipe);
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'category_id' => ['required', 'exists:categories,id'],
+            'cooking_time' => ['required', 'integer', 'min:1', 'max:1440'],
+            'ingredients' => ['required', 'string'],
+            'instructions' => ['required', 'string'],
+        ]);
+
+        $recipe->update($validated);
+
+        return redirect()->route('recipes.show', $recipe)->with('status', 'Je recept is aangepast.');
+    }
+
+    public function destroy(Recipe $recipe): RedirectResponse
+    {
+        Gate::authorize('delete', $recipe);
+
+        $recipe->delete();
+
+        return redirect()->route('recipes.index')->with('status', 'Je recept is verwijderd.');
     }
 }

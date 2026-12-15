@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/recipes');
 
-Route::resource('recipes', RecipeController::class)->only(['create', 'store'])->middleware('auth');
+Route::resource('recipes', RecipeController::class)->only(['create', 'store', 'edit', 'update', 'destroy'])->middleware('auth');
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);
 
 Route::get('/dashboard', function () {

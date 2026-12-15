@@ -14,6 +14,12 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if (session('status'))
+                <div class="mb-6 bg-green-100 text-green-800 sm:rounded-lg p-4">
+                    {{ session('status') }}
+                </div>
+            @endif
+
             @if ($recipes->isEmpty())
                 <div class="bg-white shadow-sm sm:rounded-lg p-6 text-gray-900">
                     Er zijn nog geen recepten.

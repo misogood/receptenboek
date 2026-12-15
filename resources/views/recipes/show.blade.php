@@ -28,6 +28,19 @@
                     <p class="mt-2 whitespace-pre-line">{{ $recipe->instructions }}</p>
                 </div>
 
+                @can('update', $recipe)
+                    <div class="flex items-center gap-4">
+                        <a href="{{ route('recipes.edit', $recipe) }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
+                            Bewerken
+                        </a>
+                        <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" onsubmit="return confirm('Weet je zeker dat je dit recept wilt verwijderen?')">
+                            @csrf
+                            @method('DELETE')
+                            <x-danger-button>Verwijderen</x-danger-button>
+                        </form>
+                    </div>
+                @endcan
+
                 <a href="{{ route('recipes.index') }}" class="inline-block text-sm text-indigo-600 hover:underline">Terug naar alle recepten</a>
             </div>
         </div>
