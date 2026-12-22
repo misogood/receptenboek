@@ -11,11 +11,26 @@ use Illuminate\View\View;
 
 class RecipeController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $recipes = Recipe::with(['category', 'user'])->latest()->get();
+        $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
 
-        return view('recipes.index', compact('recipes'));
+        $search = $request->input('search');
+
+        $query = Recipe::with(['category', 'user'])->latest();
+
+        if ($search) {
+            $query->where(function ($query) use ($search) {
+                $query->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('ingredients', 'like', '%' . $search . '%');
+            });
+        }
+
+        $recipes = $query->get();
+
+        return view('recipes.index', compact('recipes', 'search'));
     }
 
     public function create(): View

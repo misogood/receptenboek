@@ -20,9 +20,25 @@
                 </div>
             @endif
 
+            <form method="GET" action="{{ route('recipes.index') }}" class="mb-6 flex gap-2">
+                <input type="text" name="search" value="{{ $search }}" placeholder="Zoek op titel of ingrediënt" class="w-full rounded-md border-gray-300 shadow-sm">
+                <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
+                    Zoeken
+                </button>
+                @if ($search)
+                    <a href="{{ route('recipes.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
+                        Wissen
+                    </a>
+                @endif
+            </form>
+
             @if ($recipes->isEmpty())
                 <div class="bg-white shadow-sm sm:rounded-lg p-6 text-gray-900">
-                    Er zijn nog geen recepten.
+                    @if ($search)
+                        Geen recepten gevonden voor "{{ $search }}".
+                    @else
+                        Er zijn nog geen recepten.
+                    @endif
                 </div>
             @else
                 <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -25,3 +25,8 @@
 - RecipeController uitgebreid met edit, update en destroy
 - RecipePolicy toegevoegd zodat alleen de maker een recept kan bewerken of verwijderen
 - Bewerkformulier toegevoegd en knoppen Bewerken en Verwijderen op de detailpagina
+
+## 22 december 2026
+- Zoekveld toegevoegd op de overzichtspagina
+- Zoeken werkt in de titel en de ingrediënten van een recept
+- Zoekterm wordt gevalideerd en er is een knop om de zoekopdracht te wissen
