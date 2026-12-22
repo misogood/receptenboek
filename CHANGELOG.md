@@ -30,3 +30,5 @@
 - Zoekveld toegevoegd op de overzichtspagina
 - Zoeken werkt in de titel en de ingrediënten van een recept
 - Zoekterm wordt gevalideerd en er is een knop om de zoekopdracht te wissen
+- Dropdown toegevoegd om te filteren op categorie
+- Filteren werkt samen met zoeken, de categorie wordt gevalideerd

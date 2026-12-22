@@ -15,9 +15,11 @@ class RecipeController extends Controller
     {
         $request->validate([
             'search' => ['nullable', 'string', 'max:100'],
+            'category' => ['nullable', 'integer', 'exists:categories,id'],
         ]);
 
         $search = $request->input('search');
+        $category = $request->input('category');
 
         $query = Recipe::with(['category', 'user'])->latest();
 
@@ -28,9 +30,14 @@ class RecipeController extends Controller
             });
         }
 
-        $recipes = $query->get();
+        if ($category) {
+            $query->where('category_id', $category);
+        }
 
-        return view('recipes.index', compact('recipes', 'search'));
+        $recipes = $query->get();
+        $categories = Category::orderBy('id')->get();
+
+        return view('recipes.index', compact('recipes', 'search', 'category', 'categories'));
     }
 
     public function create(): View

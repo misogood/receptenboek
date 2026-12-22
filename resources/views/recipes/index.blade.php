@@ -22,10 +22,16 @@
 
             <form method="GET" action="{{ route('recipes.index') }}" class="mb-6 flex gap-2">
                 <input type="text" name="search" value="{{ $search }}" placeholder="Zoek op titel of ingrediënt" class="w-full rounded-md border-gray-300 shadow-sm">
+                <select name="category" class="rounded-md border-gray-300 shadow-sm">
+                    <option value="">Alle categorieën</option>
+                    @foreach ($categories as $item)
+                        <option value="{{ $item->id }}" @selected($category == $item->id)>{{ ucfirst($item->name) }}</option>
+                    @endforeach
+                </select>
                 <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                     Zoeken
                 </button>
-                @if ($search)
+                @if ($search || $category)
                     <a href="{{ route('recipes.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50">
                         Wissen
                     </a>
@@ -34,8 +40,8 @@
 
             @if ($recipes->isEmpty())
                 <div class="bg-white shadow-sm sm:rounded-lg p-6 text-gray-900">
-                    @if ($search)
-                        Geen recepten gevonden voor "{{ $search }}".
+                    @if ($search || $category)
+                        Geen recepten gevonden.
                     @else
                         Er zijn nog geen recepten.
                     @endif
