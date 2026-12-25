@@ -19,6 +19,12 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'role' => 'admin',
+        ]);
+
         $ontbijt = Category::create(['name' => 'ontbijt']);
         $lunch = Category::create(['name' => 'lunch']);
         $diner = Category::create(['name' => 'diner']);

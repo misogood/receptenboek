@@ -32,3 +32,8 @@
 - Zoekterm wordt gevalideerd en er is een knop om de zoekopdracht te wissen
 - Dropdown toegevoegd om te filteren op categorie
 - Filteren werkt samen met zoeken, de categorie wordt gevalideerd
+
+## 24 december 2026
+- Migration toegevoegd voor de kolom role in de users-tabel (standaard 'user')
+- Eigen middleware EnsureUserIsAdmin die alleen gebruikers met de rol admin doorlaat, geregistreerd als 'admin'
+- Admin-gebruiker toegevoegd aan de seeder (admin@example.com)
