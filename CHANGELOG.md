@@ -37,3 +37,10 @@
 - Migration toegevoegd voor de kolom role in de users-tabel (standaard 'user')
 - Eigen middleware EnsureUserIsAdmin die alleen gebruikers met de rol admin doorlaat, geregistreerd als 'admin'
 - Admin-gebruiker toegevoegd aan de seeder (admin@example.com)
+
+## 25 december 2026
+- Admin-pagina toegevoegd met een lijst van alle recepten (alleen voor admins via de admin-middleware)
+- Aan/uit-knop per recept die via een POST naar een aparte actie (toggle) de status is_active omzet
+- Niet-actieve recepten worden niet meer getoond op de openbare overzichtspagina
+- RecipePolicy uitgebreid: een niet-actief recept is alleen te zien voor de maker en de admin
+- Link Beheer in de navigatie, alleen zichtbaar voor admins

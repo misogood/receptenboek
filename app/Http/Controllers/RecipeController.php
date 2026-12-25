@@ -21,7 +21,7 @@ class RecipeController extends Controller
         $search = $request->input('search');
         $category = $request->input('category');
 
-        $query = Recipe::with(['category', 'user'])->latest();
+        $query = Recipe::with(['category', 'user'])->where('is_active', true)->latest();
 
         if ($search) {
             $query->where(function ($query) use ($search) {
@@ -64,6 +64,8 @@ class RecipeController extends Controller
 
     public function show(Recipe $recipe): View
     {
+        Gate::authorize('view', $recipe);
+
         return view('recipes.show', compact('recipe'));
     }
 

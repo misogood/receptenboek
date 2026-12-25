@@ -19,6 +19,11 @@
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
                         </x-nav-link>
+                        @if (Auth::user()->role === 'admin')
+                            <x-nav-link :href="route('admin.recipes.index')" :active="request()->routeIs('admin.*')">
+                                Beheer
+                            </x-nav-link>
+                        @endif
                     @endauth
                 </div>
             </div>
@@ -85,6 +90,11 @@
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                     {{ __('Dashboard') }}
                 </x-responsive-nav-link>
+                @if (Auth::user()->role === 'admin')
+                    <x-responsive-nav-link :href="route('admin.recipes.index')" :active="request()->routeIs('admin.*')">
+                        Beheer
+                    </x-responsive-nav-link>
+                @endif
             @endauth
         </div>
 

@@ -7,6 +7,15 @@ use App\Models\User;
 
 class RecipePolicy
 {
+    public function view(?User $user, Recipe $recipe): bool
+    {
+        if ($recipe->is_active) {
+            return true;
+        }
+
+        return $user && ($user->id === $recipe->user_id || $user->role === 'admin');
+    }
+
     public function update(User $user, Recipe $recipe): bool
     {
         return $user->id === $recipe->user_id;
