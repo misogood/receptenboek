@@ -28,6 +28,17 @@
                     <p class="mt-2 whitespace-pre-line">{{ $recipe->instructions }}</p>
                 </div>
 
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-700">{{ $recipe->likes_count }} {{ $recipe->likes_count === 1 ? 'like' : 'likes' }}</span>
+
+                    @can('like', $recipe)
+                        <form method="POST" action="{{ route('recipes.like', $recipe) }}">
+                            @csrf
+                            <x-primary-button>{{ $liked ? 'Like weghalen' : 'Like' }}</x-primary-button>
+                        </form>
+                    @endcan
+                </div>
+
                 @can('update', $recipe)
                     <div class="flex items-center gap-4">
                         <a href="{{ route('recipes.edit', $recipe) }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">

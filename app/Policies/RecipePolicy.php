@@ -25,4 +25,9 @@ class RecipePolicy
     {
         return $user->id === $recipe->user_id;
     }
+
+    public function like(User $user, Recipe $recipe): bool
+    {
+        return $recipe->is_active && $user->id !== $recipe->user_id;
+    }
 }

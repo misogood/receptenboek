@@ -66,7 +66,10 @@ class RecipeController extends Controller
     {
         Gate::authorize('view', $recipe);
 
-        return view('recipes.show', compact('recipe'));
+        $recipe->loadCount('likes');
+        $liked = auth()->check() && $recipe->likes()->where('user_id', auth()->id())->exists();
+
+        return view('recipes.show', compact('recipe', 'liked'));
     }
 
     public function edit(Recipe $recipe): View

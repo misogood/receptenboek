@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
 use Illuminate\Support\Facades\Route;
@@ -9,6 +10,8 @@ Route::redirect('/', '/recipes');
 
 Route::resource('recipes', RecipeController::class)->only(['create', 'store', 'edit', 'update', 'destroy'])->middleware('auth');
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);
+
+Route::post('/recipes/{recipe}/like', [LikeController::class, 'toggle'])->middleware('auth')->name('recipes.like');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/recipes', [AdminRecipeController::class, 'index'])->name('recipes.index');

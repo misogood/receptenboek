@@ -44,3 +44,10 @@
 - Niet-actieve recepten worden niet meer getoond op de openbare overzichtspagina
 - RecipePolicy uitgebreid: een niet-actief recept is alleen te zien voor de maker en de admin
 - Link Beheer in de navigatie, alleen zichtbaar voor admins
+
+## 30 december 2026
+- Migration voor de likes-tabel met user_id en recipe_id (unieke combinatie)
+- Model Like toegevoegd met relaties, User en Recipe hebben nu likes
+- LikeController met een aparte actie (toggle) die via POST een like toevoegt of weghaalt
+- RecipePolicy uitgebreid: je kunt alleen actieve recepten van anderen liken
+- Aantal likes en like-knop op de detailpagina
